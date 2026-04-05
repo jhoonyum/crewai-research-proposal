@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "proposal-crew"
+version = "0.1.0"
+description = "CrewAI multi-agent research proposal workflow"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+dependencies = [
+  "crewai[tools,google-genai]",
+  "python-dotenv",
+  "pyyaml",
+  "httpx",
+  "python-pptx",
+  "pydantic>=2.0",
+]
+
+[project.optional-dependencies]
+# Local CPU embeddings when PROPOSAL_MEMORY_EMBEDDING=auto/sentence-transformer and no API keys
+embed-local = ["sentence-transformers>=3.0.0"]
+# Google embeddings (google.generativeai) for Crew memory when using GEMINI without OpenAI
+embed-google = ["google-generativeai>=0.8.0"]
+full = [
+  "sentence-transformers>=3.0.0",
+  "google-generativeai>=0.8.0",
+]
+
+[project.scripts]
+proposal-crew = "proposal_crew.main:run_cli"
+proposal-preflight = "proposal_crew.pilot_test:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

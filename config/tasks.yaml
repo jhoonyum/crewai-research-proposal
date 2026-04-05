@@ -1,0 +1,301 @@
+# Placeholders {{name}} are filled from config/project.example.yaml (+ optional project.yaml).
+# CrewAI runtime placeholders {team_documents} stay as single braces.
+
+# ==========================================
+# Crew 1: Ideation & Context Crew Tasks
+# ==========================================
+trend_analysis_task:
+  description: >
+    Identify 3 genuinely under-explored research gaps in {{domain}}.
+    Cover methods relevant to the domain (e.g. generative AI, classical ML, NLP,
+    structured data, causal modelling, econometrics) as appropriate.
+
+    === TOPIC SELECTION CRITERIA (apply strictly) ===
+    1. Curriculum fit: solvable with {{methods_anchor_phrase}}.
+    2. Advisor fit: within the research areas of at least two of the listed
+       advisors; ideally all three.
+    3. 10-year novelty: NO closely similar paper published in {{literature_years}}.
+    4. Publication potential: realistic target in a top-tier journal — name
+       candidate journals for each gap.
+    5. Feasibility: three full-time MS students can deliver meaningful results
+       by {{deadline_date}}.
+
+    === WEB SEARCH RESULTS (live API data — MUST cite these) ===
+    {web_search_results}
+
+    === TEAM / COURSE DOCUMENTS (PDFSearchTool) ===
+    {team_documents}
+
+    === REFERENCE PAPERS (PDFSearchTool) ===
+    {available_papers}
+
+    Steps:
+    1. READ the WEB SEARCH RESULTS above carefully. These are real papers
+       found from PubMed, arXiv, Semantic Scholar, OpenAlex, and Europe PMC.
+       You MUST cite at least 5 of these papers in your analysis.
+    2. PDFSearchTool on syllabus / course materials: "What methods and tools
+       are taught?" Gaps must be solvable with those methods.
+    3. PDFSearchTool on 2-3 reference papers: main contribution + limitation.
+    4. Use additional academic search tools (PubMed Search, arXiv Search,
+       Semantic Scholar Search, OpenAlex Search) to find more papers
+       on specific subtopics. Run at least 2 additional searches.
+    5. Distil exactly 3 Research Gaps.
+
+    === MANDATORY NOVELTY VERIFICATION (for each gap) ===
+    6. For EACH of the 3 gaps, you MUST run a dedicated novelty-check search:
+       - Take the gap title / core idea as a search query.
+       - Search at least 2 different tools (e.g. PubMed Search + Semantic
+         Scholar Search or arXiv Search).
+       - Examine the top results: does any paper from {{literature_years}}
+         closely match this gap?
+       - If YES → replace the gap with a more novel alternative and repeat.
+       - If NO → report the search queries used, number of results checked,
+         and confirm "No closely similar paper found in 10-year search."
+       This step is NON-NEGOTIABLE. Without it the gap is rejected.
+
+    Each gap must:
+       - Name 3-5 closest prior papers (from BOTH web search results above
+         AND your novelty-check searches) and explain remaining novelty.
+       - Include a "Novelty Verification" line with the search queries used
+         and confirmation of no close match.
+       - Tie to {{methods_anchor_phrase}}.
+       - Name 1-2 target journals and why this gap fits them.
+       - Cite papers with source labels (e.g. "[PubMed]", "[arXiv]",
+         "[S2]", "[OpenAlex]", "[PDF]").
+
+    IMPORTANT: Your output MUST include papers from the web search results
+    AND from your novelty-check searches. Do NOT rely solely on training knowledge.
+
+    Keep your final output concise: ≤1800 words.
+  expected_output: >
+    Academic Gap Brief (≤1800 words): 3 gaps, each with closest prior work
+    (citing web-found papers with source labels), novelty verification
+    results (search queries + confirmation), remaining novelty,
+    global research context, curriculum-method link, and target journal(s).
+
+resource_profiling_task:
+  description: >
+    Profile the team ({{team_members_for_tasks}}) and the
+    {{course_program_name}} curriculum to define competitive technical approaches.
+
+    === WEB SEARCH RESULTS (live API data — reference as needed) ===
+    {web_search_results}
+
+    === TEAM / COURSE DOCUMENTS (PDFSearchTool) ===
+    {team_documents}
+
+    === REFERENCE PAPERS (PDFSearchTool) ===
+    {available_papers}
+
+    Steps:
+    1. PDFSearchTool: read syllabus → list topics, tools, and learning outcomes.
+    2. PDFSearchTool: read each team member's CV or bio → technical skills,
+       prior projects, domain expertise, programming languages.
+    3. PDFSearchTool: read meeting notes, chats → team research direction and
+       advisor guidance.
+    4. Review the WEB SEARCH RESULTS above for relevant datasets, benchmarks,
+       and methods used at leading institutions. Use additional academic
+       search tools if needed (PubMed Search, Semantic Scholar Search, etc.).
+    5. Synthesise: which curriculum-taught methods give the team a competitive
+       edge? Which member strengths complement each other?
+       Flag over-cited vs under-explored directions.
+    6. Assess: can these three full-time MS students deliver meaningful
+       intermediate or final results by {{deadline_date}}?
+
+    Keep final output ≤1200 words.
+  expected_output: >
+    Team Capability Brief (≤1200 words): course-method summary, per-member
+    profile with specific skills, recommended approaches leveraging combined
+    team strengths, and timeline feasibility assessment.
+
+professor_matching_task:
+  description: >
+    Map advisor/faculty interests to actionable research directions.
+
+    === WEB SEARCH RESULTS (live API data — reference as needed) ===
+    {web_search_results}
+
+    === TEAM / COURSE DOCUMENTS (PDFSearchTool) ===
+    {team_documents}
+
+    Faculty: {{advisors_line}}
+
+    Steps:
+    1. PDFSearchTool: priority notes (e.g. {{advisor_meeting_pdf_hint}}) if present.
+    2. PDFSearchTool: syllabus, notes, advisor-related papers/lectures.
+    3. Use OpenAlex Author Papers tool for each listed advisor
+       (several keyword angles each). This is MANDATORY — run at least
+       one search per advisor.
+    4. Review the WEB SEARCH RESULTS above. Use additional academic tools
+       (PubMed Search, Semantic Scholar Search, OpenAlex Search) to find
+       more papers from leading institutions with bridging keywords.
+    5. Per advisor: top themes, recent papers ({{literature_years}}).
+    6. Find intersection across advisors and capstone methods.
+       Highlight topics that sit at the overlap of at least two advisors.
+       Flag any topic that touches all three advisors' research areas.
+    7. Note available infrastructure (datasets, labs, clinical access) when documented.
+
+    Keep final output ≤1200 words.
+  expected_output: >
+    Institutional Needs Brief (≤1200 words): per-advisor profile,
+    pairwise and three-way intersection directions, course alignment,
+    available infrastructure.
+
+# ==========================================
+# Crew 2: Topic Selection & Drafting
+# ==========================================
+ideation_synthesis_task:
+  description: >
+    Synthesise 3 Crew-1 briefs into 3 ranked topic candidates.
+
+    === INPUT ===
+    {ideation_briefs}
+
+    === REVIEW FEEDBACK ===
+    {review_feedback}
+
+    === MANDATORY SELECTION GATES (reject any topic that fails one) ===
+    1. 10-year novelty: no closely similar published paper in {{literature_years}}.
+    2. Publication target: name a specific top-tier journal and justify fit.
+    3. Curriculum fit: must use {{methods_anchor_phrase}}.
+    4. Advisor fit: within the research areas of at least two of
+       {{advisors_short}} — bonus if all three.
+    5. Team fit: leverage specific skills of the team members.
+    6. Feasibility: meaningful results achievable by {{deadline_date}}.
+
+    === MANDATORY NOVELTY VERIFICATION (for each candidate) ===
+    For EACH of the 3 topic candidates, you MUST:
+    (1) Search PubMed Search with the topic title as query.
+    (2) Search Semantic Scholar Search with the topic title as query.
+    (3) Examine the top results: is there a closely similar paper from
+        {{literature_years}}? If YES → drop or substantially revise the topic.
+    (4) Report: "Novelty check: searched [PubMed] for '<query>' → N results,
+        no close match" (or "found close match: <paper>, replacing topic").
+    This verification is NON-NEGOTIABLE. A topic without verification is rejected.
+
+    For each candidate that passes verification:
+    (a) Name closest 5-10 prior papers from the briefs AND your searches.
+    (b) One-sentence delta: "Our contribution vs. those papers is: ___".
+    (c) Target journal + rationale.
+    (d) Link to advisor fit ({{advisors_short}}).
+    Rank by novelty × publication potential × feasibility × advisor fit.
+    Incorporate all prior review feedback.
+
+    Keep output ≤1200 words.
+  expected_output: >
+    3 ranked topics (≤1200 words), each with novelty verification results
+    (search queries + confirmation), differentiation, target journal,
+    impact, advisor fit score, and explicit curriculum-method link.
+
+drafting_outline_task:
+  description: >
+    For each selected topic, write a structured proposal outline.
+
+    Each outline:
+    1. Title
+    2. Background & Literature Review — include a "Prior art table":
+       Paper | Year | What they did | Limitation
+       (must cover last 10 years; confirm no closely similar paper exists)
+    3. Problem Statement & Gap — falsifiable novelty claim vs. 3-5 papers
+    4. Proposed technical approach — models, data, pipeline
+    5. Target Journal & Publication Rationale
+    6. Expected Impact — domain + academic contribution
+    7. Timeline — key milestones to {{deadline_date}}
+
+    Key arguments as bullet points. Keep output ≤1500 words total.
+  expected_output: >
+    Proposal outlines (≤1500 words) for each candidate with all 7 sections.
+
+# ==========================================
+# Review & Validation (single Pro-model agent)
+# ==========================================
+review_and_verdict_task:
+  description: >
+    Critique the proposal drafts and render a single integrated verdict.
+
+    === PROPOSALS ===
+    {proposal_drafts}
+
+    === PART A: CRITIQUE (score each criterion 0-100) ===
+    1. 10-year novelty: is there ANY closely similar paper published in
+       {{literature_years}} from leading institutions worldwide? If yes,
+       score below 50.
+    2. Publication potential: would the named target journal realistically
+       accept this? Below 70 → default [Revise].
+    3. Methodological rigour (statistics, data, reproducibility).
+    4. Ethics (privacy, consent, bias, safety).
+    5. Advisor alignment: does this sit at the intersection of at least
+       two of {{advisors_short}}?
+    6. Actionable improvements per weakness.
+
+    === PART B: FEASIBILITY ===
+    7. {{deadline_date}} realistic for three full-time MS students?
+    8. Data / IRB or ethics realism?
+    9. Compute / API access?
+
+    === PART C: VERDICT ===
+    Select the SINGLE best proposal. Output exactly [Pass] or [Revise].
+    [Pass] requires ALL of:
+      - 10-year novelty score ≥ 50
+      - Publication potential ≥ 70
+      - Timeline feasible
+      - Advisor fit ≥ 2 of {{advisors_short}}
+    If [Revise], write specific actionable instructions.
+
+    Keep total output ≤1200 words.
+  expected_output: >
+    Integrated review (≤1200 words): per-proposal scores (novelty,
+    publication, rigour, ethics, feasibility), best proposal selected,
+    verdict [Pass] or [Revise] with actionable feedback.
+
+# ==========================================
+# Deliverable Formatting
+# ==========================================
+proposal_writing_task:
+  description: >
+    Transform the approved outline into a polished 2-3 page proposal.
+
+    === APPROVED OUTLINE ===
+    {proposal_drafts}
+
+    === IDEATION BRIEFS ===
+    {ideation_briefs}
+
+    === REVIEW FEEDBACK ===
+    {review_feedback}
+
+    Required sections:
+    1. Title
+    2. Abstract (150-250 words)
+    3. Background & Literature Review (inline citations, 10-year scope)
+    4. Problem Statement & Research Gap — include "Positioning vs. prior
+       work" subsection naming 4-6 key papers + team's delta
+    5. Proposed technical approach
+    6. Target Journal & Publication Strategy
+    7. Expected impact in the application domain
+    8. Limitations or ethical considerations
+    9. References (≥18; {{references_institutional_note}})
+    10. Reflection on Agent Interaction (≤half page)
+
+    Formal academic English. Full prose.
+  expected_output: >
+    Complete 2-3 page research proposal in Markdown with all 10 sections.
+
+presentation_outline_task:
+  description: >
+    Create a 10-slide PowerPoint outline from the proposal above.
+
+    Slide 1: Title (authors: {{authors_slide_line}}; {{affiliation_line}})
+    Slide 2: Problem & Motivation
+    Slide 3: Background & Literature Review
+    Slide 4: Research Gap & Novelty Claim
+    Slide 5: Proposed Approach
+    Slide 6: Methodology & Data Pipeline
+    Slide 7: Expected Impact & Target Journal
+    Slide 8: Limitations & Ethics
+    Slide 9: Agent Interaction System
+    Slide 10: Conclusion & Next Steps
+
+    Per slide: title + 3-5 bullets + visual suggestion.
+  expected_output: >
+    10-slide Markdown outline with title, bullets, and visual suggestions.

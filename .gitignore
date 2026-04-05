@@ -1,0 +1,32 @@
+# Secrets
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Generated output (re-created on each run)
+output/*
+!output/.gitkeep
+!output/presentation_template.potx
+
+# User data (local only — see papers/README.md and team/README.md)
+papers/*.pdf
+team/*.pdf
+
+# Local cohort config (copy from project.example.yaml)
+config/project.yaml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# PowerPoint temp files
+~$*.pptx
+~$*.potx

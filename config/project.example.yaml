@@ -1,0 +1,64 @@
+# Copy to project.yaml and edit for your cohort. This file is safe to commit.
+# project.yaml is gitignored — put real names and local paths only there.
+
+project_name: "Multi-agent research proposal workflow"
+
+# Research domain (e.g. climate, finance, education — not limited to healthcare)
+domain: >
+  AI/ML and data science applied to healthcare delivery and medical data
+
+# Program / course label shown to agents
+course_program_name: "MS Applied Data Science — Capstone"
+
+# Phrase used when asking agents to tie ideas to what the program teaches
+methods_anchor_phrase: "methods and tools emphasized in the program curriculum"
+
+# Geographic scope for literature search
+regional_search_context: >
+  leading universities, hospitals, and research institutions worldwide
+  (past 10 years)
+
+# Comma-separated roster for task text only (use pseudonyms in public repos)
+team_members_for_tasks: "Team Member A, Team Member B, Team Member C"
+
+# Optional: PDF path hint for advisor/stakeholder notes (relative to repo root)
+advisor_meeting_pdf_hint: "team/team-advisor-oto-interaction-notes.pdf"
+
+# Short institution name for agent roles
+institution_short_name: "Example University"
+
+# Slide / PPTX metadata (no emails)
+authors_slide_line: "Team Member A, Team Member B, Team Member C"
+affiliation_line: "Example University — MS Applied Data Science"
+pptx_team_line: ""   # if empty, authors_slide_line is used
+pptx_subtitle: ""    # if empty, affiliation_line is used
+# Optional absolute path to a .pptx template; or set env PROPOSAL_PPTX_TEMPLATE
+pptx_template_path: ""
+
+# Review and planning horizons
+literature_years: "2016-2026"
+review_geography: "leading universities, hospitals, and research institutions worldwide"
+references_institutional_note: >
+  include work from your home institution(s) and at least three papers
+  connected to listed advisors, when applicable
+deadline_date: "your capstone or submission milestone date"
+
+# Advisors / faculty — structured; rendered into prompts (use public names only on GitHub).
+# For OpenAlex author search, use names as they appear on publications (add middle initial
+# if needed). Placeholder names may not match any scholar.
+advisors:
+  - name: "Dr. Alex Morgan"
+    area: "Clinical informatics, NLP, healthcare AI"
+    short_name: "Morgan"
+  - name: "Dr. Blake Chen"
+    area: "Radiology, medical imaging, MRI"
+    short_name: "Chen"
+  - name: "Dr. Jordan Lee"
+    area: "Health economics, causal inference, econometrics"
+    short_name: "Lee"
+
+# pilot_test.py OpenAlex smoke queries (generic public researcher)
+pilot_openalex_author_name: "Yoshua Bengio"
+pilot_openalex_author_keywords: "deep learning"
+pilot_openalex_institution_name: "University of Montreal"
+pilot_openalex_institution_keywords: "machine learning"
